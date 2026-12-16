@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy · Mindleaf</title>
+<meta name="description" content="Mindleaf privacy policy — a daily logic puzzle app by LoopBit Tech. No account, puzzles work offline, ads by Google AdMob, purchases through Google Play.">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F6F1E7; --surface: #FFFCF7; --surface-alt: #EFE8DA; --ink: #1C1915; --body: #4A443B;
+    --muted: #8B8273; --line: #E6DDCC;
+    --amber: #E9A23B; --violet: #7C5CFF; --coral: #F26B4E; --teal: #22A699; --blue: #3D7BF7; --pink: #E5508A;
+    --accent: var(--teal); --accent-soft: #DDF1EE;
+    --shadow: 0 1px 2px rgba(28,25,21,.04), 0 12px 32px -12px rgba(28,25,21,.14);
+    --radius: 22px;
+    --serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+    --sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #13110E; --surface: #1D1A16; --surface-alt: #29251F; --ink: #F3EDE2; --body: #CFC7B9;
+      --muted: #9A9183; --line: #332E27; --accent-soft: #163A35;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 16px 40px -16px rgba(0,0,0,.6);
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 88px; -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--paper); color: var(--body); font-family: var(--sans);
+         font-size: 16px; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+  a { color: var(--accent); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+  a:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
+  .skip { position: absolute; left: -999px; top: 8px; background: var(--ink); color: var(--paper); padding: 8px 14px; border-radius: 10px; z-index: 50; }
+  .skip:focus { left: 12px; }
+  .wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+  /* ---- top bar ---- */
+  .topbar { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--paper) 86%, transparent);
+            backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px);
+            border-bottom: 1px solid var(--line); }
+  .topbar .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 12px; }
+  .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; }
+  .brand svg { width: 30px; height: 30px; flex: none; }
+  .brand span { font-family: var(--serif); font-size: 26px; line-height: 1; }
+  .brand em { font-style: italic; }
+
+  /* ---- hero ---- */
+  .hero { position: relative; overflow: hidden; padding: 56px 0 36px; }
+  .hero::before, .hero::after { content: ""; position: absolute; border-radius: 50%; filter: blur(2px); opacity: .55; z-index: -1; }
+  .hero::before { width: 340px; height: 340px; right: -90px; top: -120px; background: radial-gradient(circle, color-mix(in srgb, var(--amber) 40%, transparent), transparent 70%); }
+  .hero::after { width: 300px; height: 300px; left: -120px; bottom: -150px; background: radial-gradient(circle, color-mix(in srgb, var(--violet) 30%, transparent), transparent 70%); }
+  .eyebrow { font-size: 12px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+  h1 { font-family: var(--serif); font-weight: 400; color: var(--ink); font-size: clamp(44px, 8vw, 76px); line-height: 1; margin: 10px 0 14px; letter-spacing: -.01em; }
+  h1 em { font-style: italic; }
+  .lede { font-size: clamp(16px, 2.2vw, 19px); max-width: 640px; margin: 0; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: var(--ink);
+          background: var(--surface); border: 1px solid var(--line); padding: 6px 12px; border-radius: 999px; }
+  .chip i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+
+  /* ---- summary cards ---- */
+  .summary { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 4px 0 40px; }
+  .s-card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 16px; box-shadow: var(--shadow); }
+  .s-card .ic { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; margin-bottom: 10px; }
+  .s-card .ic svg { width: 20px; height: 20px; }
+  .s-card b { display: block; color: var(--ink); font-size: 15px; line-height: 1.3; }
+  .s-card span { font-size: 13.5px; line-height: 1.45; color: var(--muted); }
+
+  /* ---- layout ---- */
+  .layout { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 36px; align-items: start; padding-bottom: 56px; }
+  .toc { position: sticky; top: 92px; }
+  .toc .title { font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px 12px; }
+  .toc ol { list-style: none; margin: 0; padding: 0; counter-reset: t; }
+  .toc li { counter-increment: t; }
+  .toc a { display: flex; gap: 10px; padding: 7px 12px; border-radius: 12px; color: var(--body); text-decoration: none; font-size: 14px; line-height: 1.35; font-weight: 600; }
+  .toc a::before { content: counter(t, decimal-leading-zero); color: var(--muted); font-variant-numeric: tabular-nums; font-weight: 700; font-size: 12px; padding-top: 1px; }
+  .toc a:hover { background: var(--surface); color: var(--ink); }
+  .toc-mobile { display: none; }
+
+  article { min-width: 0; }
+  section.block { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 28px; margin-bottom: 14px; box-shadow: var(--shadow); }
+  section.block h2 { display: flex; align-items: baseline; gap: 12px; font-family: var(--sans); font-weight: 800; color: var(--ink); font-size: 20px; line-height: 1.3; margin: 0 0 10px; }
+  section.block h2 .n { font-size: 13px; font-weight: 800; color: var(--accent); background: var(--accent-soft); border-radius: 8px; padding: 2px 8px; font-variant-numeric: tabular-nums; flex: none; }
+  section.block p { margin: 0 0 12px; }
+  section.block p:last-child, section.block ul:last-child { margin-bottom: 0; }
+  section.block ul { margin: 0 0 12px; padding-left: 0; list-style: none; }
+  section.block li { position: relative; padding-left: 22px; margin-bottom: 7px; }
+  section.block li::before { content: ""; position: absolute; left: 4px; top: .72em; width: 7px; height: 7px; border-radius: 2px; background: var(--accent); transform: rotate(45deg); }
+  strong { color: var(--ink); font-weight: 700; }
+  .note { background: var(--paper); border: 1px dashed var(--line); border-radius: 14px; padding: 12px 14px; font-size: 14.5px; }
+  .table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 14.5px; margin: 4px 0 12px; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .table th, .table td { text-align: left; padding: 10px 14px; vertical-align: top; border-bottom: 1px solid var(--line); }
+  .table tr:last-child td { border-bottom: 0; }
+  .table th { background: var(--surface-alt); color: var(--ink); font-weight: 700; font-size: 13px; }
+  .table td:first-child { color: var(--ink); font-weight: 600; white-space: nowrap; }
+
+  /* ---- contact ---- */
+  .contact { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap;
+             background: var(--ink); color: var(--paper); border-radius: var(--radius); padding: 26px 28px; margin-top: 18px; }
+  .contact h3 { font-family: var(--serif); font-weight: 400; font-size: 32px; line-height: 1.1; margin: 0 0 4px; color: var(--paper); }
+  .contact p { margin: 0; opacity: .75; font-size: 14.5px; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; background: var(--paper); color: var(--ink); text-decoration: none;
+         font-weight: 800; font-size: 15px; padding: 13px 20px; border-radius: 999px; word-break: break-all; }
+  .btn svg { width: 18px; height: 18px; flex: none; }
+  .btn:hover { transform: translateY(-1px); }
+
+  footer { border-top: 1px solid var(--line); padding: 26px 0 34px; font-size: 13.5px; color: var(--muted); }
+  footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  footer a { color: var(--muted); }
+
+  /* ---- responsive ---- */
+  @media (max-width: 960px) {
+    .summary { grid-template-columns: repeat(2, 1fr); }
+    .layout { grid-template-columns: 1fr; gap: 0; }
+    .toc { display: none; }
+    .toc-mobile { display: block; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; margin-bottom: 14px; }
+    .toc-mobile summary { list-style: none; cursor: pointer; padding: 14px 18px; font-weight: 800; color: var(--ink); display: flex; justify-content: space-between; align-items: center; }
+    .toc-mobile summary::-webkit-details-marker { display: none; }
+    .toc-mobile summary::after { content: "+"; font-size: 22px; line-height: 1; color: var(--muted); }
+    .toc-mobile[open] summary::after { content: "–"; }
+    .toc-mobile ol { margin: 0; padding: 0 10px 12px; list-style: none; counter-reset: t; }
+    .toc-mobile li { counter-increment: t; }
+    .toc-mobile a { display: flex; gap: 10px; padding: 8px; color: var(--body); text-decoration: none; font-weight: 600; font-size: 14.5px; border-radius: 10px; }
+    .toc-mobile a::before { content: counter(t, decimal-leading-zero); color: var(--muted); font-size: 12px; font-weight: 700; padding-top: 2px; }
+  }
+  @media (max-width: 560px) {
+    body { font-size: 15.5px; }
+    .wrap { padding: 0 16px; }
+    .topbar .wrap { height: 60px; }
+    .brand span { font-size: 22px; }
+    .brand svg { width: 26px; height: 26px; }
+    .hero { padding: 36px 0 26px; }
+    .summary { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .s-card { padding: 14px; }
+    section.block { padding: 20px 18px; border-radius: 18px; }
+    section.block h2 { font-size: 18px; }
+    .contact { padding: 22px 20px; }
+    .contact h3 { font-size: 28px; }
+    .btn { width: 100%; justify-content: center; }
+    .table td:first-child { white-space: normal; }
+  }
+  @media (max-width: 340px) { .brand span { display: none; } .summary { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn:hover { transform: none; } }
+  @media print {
+    .topbar, .toc, .toc-mobile, .hero::before, .hero::after { display: none !important; }
+    body { background: #fff; color: #222; }
+    section.block, .s-card { box-shadow: none; break-inside: avoid; }
+    .layout { grid-template-columns: 1fr; }
+    .contact { background: #fff; color: #222; border: 1px solid #ccc; }
+    .contact h3 { color: #222; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Mindleaf">
+      <svg viewBox="0 0 72 72" aria-hidden="true">
+        <rect x="0" y="0" width="33.1" height="33.1" rx="9.9" fill="#E9A23B"/>
+        <circle cx="55.4" cy="16.6" r="16.6" fill="#22A699"/>
+        <rect x="0" y="38.9" width="33.1" height="33.1" rx="9.9" fill="#7C5CFF"/>
+        <rect x="43.2" y="43.2" width="24.5" height="24.5" rx="5.4" fill="#F26B4E" transform="rotate(45 55.4 55.4)"/>
+      </svg>
+      <span>Mind<em>leaf</em></span>
+    </a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Legal · Mindleaf</div>
+      <h1>Privacy <em>Policy</em></h1>
+      <p class="lede">Mindleaf is a daily logic-puzzle app. Your puzzles, progress and settings stay on your phone.
+        The free version shows ads from Google AdMob, and the optional Mindleaf Infinite upgrade is bought through
+        Google Play. This page explains exactly what that means for your data.</p>
+      <div class="meta">
+        <span class="chip"><i style="background:var(--teal)"></i>Effective 16 December 2026</span>
+        <span class="chip"><i style="background:var(--amber)"></i>Applies to Mindleaf for Android &amp; iOS</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="summary" aria-label="Privacy at a glance">
+      <div class="s-card">
+        <div class="ic" style="background:color-mix(in srgb, var(--teal) 16%, transparent)"><svg viewBox="0 0 24 24" fill="none" stroke="#22A699" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/><path d="M3 3l18 18"/></svg></div>
+        <b>No account</b><span>No sign-up, no email, no name needed to play.</span>
+      </div>
+      <div class="s-card">
+        <div class="ic" style="background:color-mix(in srgb, var(--blue) 16%, transparent)"><svg viewBox="0 0 24 24" fill="none" stroke="#3D7BF7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8.8a15 15 0 0 1 20 0"/><path d="M5.5 12.4a10 10 0 0 1 13 0"/><path d="M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="20" r="1"/></svg></div>
+        <b>Puzzles work offline</b><span>Internet is used only for ads, purchases and app settings.</span>
+      </div>
+      <div class="s-card">
+        <div class="ic" style="background:color-mix(in srgb, var(--coral) 16%, transparent)"><svg viewBox="0 0 24 24" fill="none" stroke="#F26B4E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 15l2.5-6 2.5 6"/><path d="M8 13h3"/><path d="M15 9v6h1.5a2 2 0 0 0 0-6z"/></svg></div>
+        <b>Ads by Google</b><span>The free version shows Google AdMob ads. Infinite removes them.</span>
+      </div>
+      <div class="s-card">
+        <div class="ic" style="background:color-mix(in srgb, var(--violet) 16%, transparent)"><svg viewBox="0 0 24 24" fill="none" stroke="#7C5CFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></div>
+        <b>Stays on your phone</b><span>Your progress is stored only on your device.</span>
+      </div>
+    </div>
+
+    <div class="layout">
+      <nav class="toc" aria-label="On this page">
+        <p class="title">On this page</p>
+        <ol>
+          <li><a href="#who">Who we are</a></li>
+          <li><a href="#collect">Information we collect</a></li>
+          <li><a href="#device">Data stored on your device</a></li>
+          <li><a href="#ads">Advertising (Google AdMob)</a></li>
+          <li><a href="#purchases">Purchases (Google Play)</a></li>
+          <li><a href="#services">Third-party services</a></li>
+          <li><a href="#permissions">Internet &amp; permissions</a></li>
+          <li><a href="#backups">Backups (export &amp; import)</a></li>
+          <li><a href="#sharing">Sharing your results</a></li>
+          <li><a href="#children">Children’s privacy</a></li>
+          <li><a href="#delete">Keeping &amp; deleting data</a></li>
+          <li><a href="#security">Security</a></li>
+          <li><a href="#rights">Your rights &amp; choices</a></li>
+          <li><a href="#changes">Changes to this policy</a></li>
+          <li><a href="#contact">Contact us</a></li>
+        </ol>
+      </nav>
+
+      <article id="content">
+        <details class="toc-mobile">
+          <summary>On this page</summary>
+          <ol>
+            <li><a href="#who">Who we are</a></li>
+            <li><a href="#collect">Information we collect</a></li>
+            <li><a href="#device">Data stored on your device</a></li>
+            <li><a href="#ads">Advertising (Google AdMob)</a></li>
+            <li><a href="#purchases">Purchases (Google Play)</a></li>
+            <li><a href="#services">Third-party services</a></li>
+            <li><a href="#permissions">Internet &amp; permissions</a></li>
+            <li><a href="#backups">Backups (export &amp; import)</a></li>
+            <li><a href="#sharing">Sharing your results</a></li>
+            <li><a href="#children">Children’s privacy</a></li>
+            <li><a href="#delete">Keeping &amp; deleting data</a></li>
+            <li><a href="#security">Security</a></li>
+            <li><a href="#rights">Your rights &amp; choices</a></li>
+            <li><a href="#changes">Changes to this policy</a></li>
+            <li><a href="#contact">Contact us</a></li>
+          </ol>
+        </details>
+
+        <section class="block" id="who">
+          <h2><span class="n">01</span>Who we are</h2>
+          <p>Mindleaf (“the app”) is developed and published by <strong>LoopBit Tech</strong> (“we”, “us”, “our”).
+            This policy explains what information the app handles and how. By using Mindleaf you agree to this policy.</p>
+        </section>
+
+        <section class="block" id="collect">
+          <h2><span class="n">02</span>Information we collect</h2>
+          <p><strong>We do not collect personal information ourselves.</strong> Mindleaf has no account system and never
+            asks for your name, email address, phone number, contacts, photos or precise location.</p>
+          <p>We do not run our own servers for user data, and your puzzle progress is never sent to us. However, the app
+            uses a few services from Google that work over the internet and may process some device information on their
+            own terms:</p>
+          <ul>
+            <li><strong>Google AdMob</strong> shows ads in the free version (see “Advertising”).</li>
+            <li><strong>Google Play Billing</strong> handles the optional Mindleaf Infinite purchase (see “Purchases”).</li>
+            <li><strong>Google Firebase (Cloud Firestore)</strong> delivers the app’s ad settings (see “Third-party services”).</li>
+          </ul>
+          <p>The information these services may process includes your device’s advertising ID, IP address, device model,
+            operating-system version, language and app interaction with ads. We do not combine it with any other data
+            and cannot use it to identify you.</p>
+        </section>
+
+        <section class="block" id="device">
+          <h2><span class="n">03</span>Data stored on your device</h2>
+          <p>To save your game, Mindleaf keeps a small database <strong>only on your own phone</strong>:</p>
+          <table class="table">
+            <thead><tr><th>What</th><th>Why</th></tr></thead>
+            <tbody>
+              <tr><td>Puzzle progress</td><td>Your boards, times, moves and hints used, so you can resume a puzzle and see your results.</td></tr>
+              <tr><td>Streak &amp; stats</td><td>Which days you played, to show your streak, streak freezes, history, statistics and insights.</td></tr>
+              <tr><td>Training levels</td><td>Which Training levels you have unlocked.</td></tr>
+              <tr><td>Settings</td><td>Theme, color theme, sound, haptics, timer, mistake highlighting, color-blind symbols and similar preferences.</td></tr>
+              <tr><td>Premium status</td><td>Whether Mindleaf Infinite is active (monthly or lifetime), so the upgrade also works offline.</td></tr>
+              <tr><td>Ad counters</td><td>Simple counters that space out full-screen ads so you don’t see them too often.</td></tr>
+            </tbody>
+          </table>
+          <p>This data never leaves your device unless you choose to export it yourself (see “Backups”).</p>
+        </section>
+
+        <section class="block" id="ads">
+          <h2><span class="n">04</span>Advertising (Google AdMob)</h2>
+          <p>The free version of Mindleaf is supported by ads from <strong>Google AdMob</strong>, a service of Google LLC.
+            You may see:</p>
+          <ul>
+            <li><strong>Banner ads</strong> on the Today screen and below the puzzle board;</li>
+            <li><strong>Full-screen ads</strong> occasionally when you leave a puzzle;</li>
+            <li><strong>Rewarded ads</strong> that you can choose to watch, for example to get an extra hint or to continue
+              to the next puzzle.</li>
+          </ul>
+          <p>To show and measure ads, AdMob may collect and use your device’s <strong>advertising ID</strong>, IP address,
+            approximate location derived from it, device and app information, and how you interact with ads. Google may use
+            this to show you <strong>personalized ads</strong> and to prevent fraud. Ads are not shown to Mindleaf Infinite
+            members.</p>
+          <p>Learn more in <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">how Google uses
+            information from apps that use its services</a> and the
+            <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>.</p>
+          <p class="note">You can reset your advertising ID or opt out of personalized ads at any time in your phone’s
+            settings: on Android go to <strong>Settings → Google → Ads</strong> (or <strong>Settings → Privacy → Ads</strong>);
+            on iOS go to <strong>Settings → Privacy &amp; Security → Tracking</strong>. You will still see ads, but they will be
+            less tailored to you.</p>
+        </section>
+
+        <section class="block" id="purchases">
+          <h2><span class="n">05</span>Purchases (Google Play)</h2>
+          <p>Mindleaf offers an optional upgrade called <strong>Mindleaf Infinite</strong>, as a monthly subscription or a
+            one-time lifetime purchase. Every purchase is processed entirely by <strong>Google Play</strong> (or the Apple App
+            Store) under their own terms and privacy policies.</p>
+          <ul>
+            <li>We <strong>never receive or store</strong> your card, bank or payment details, your name or your email address.</li>
+            <li>The store tells the app which product you own (and a purchase token) so the app can switch Infinite on.
+              The app checks this on your device and remembers only whether Infinite is active.</li>
+            <li>Subscriptions, cancellations and refunds are managed in your Google Play account. Use
+              <strong>Restore purchase</strong> in the app to bring back an earlier purchase.</li>
+          </ul>
+          <p>See the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>
+            for how Google Play handles your payment information.</p>
+        </section>
+
+        <section class="block" id="services">
+          <h2><span class="n">06</span>Third-party services</h2>
+          <p>Mindleaf uses these services, each under its own privacy policy:</p>
+          <table class="table">
+            <thead><tr><th>Service</th><th>What it is used for</th></tr></thead>
+            <tbody>
+              <tr><td>Google AdMob</td><td>Showing banner, full-screen and rewarded ads in the free version.</td></tr>
+              <tr><td>Google Play Billing</td><td>Selling and restoring the Mindleaf Infinite upgrade.</td></tr>
+              <tr><td>Google Firebase · Cloud Firestore</td><td>Reading the app’s ad settings (which ads are on and how often).
+                The app only reads these settings; it does not upload any of your data to Firebase.</td></tr>
+              <tr><td>Google Play in-app updates</td><td>Telling you when a new version of Mindleaf is available.</td></tr>
+            </tbody>
+          </table>
+          <p>Policies: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a> ·
+            <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase privacy &amp; security</a> ·
+            <a href="https://support.google.com/admob/answer/6128543" target="_blank" rel="noopener">AdMob data use</a>.</p>
+        </section>
+
+        <section class="block" id="permissions">
+          <h2><span class="n">07</span>Internet &amp; permissions</h2>
+          <ul>
+            <li>All puzzles, Training, the archive and your stats <strong>work offline</strong>. The internet is used only
+              to load ads, process purchases, read the app’s ad settings and check for updates.</li>
+            <li><strong>Internet and network state</strong> — to load ads and check whether you are online.</li>
+            <li><strong>Billing</strong> — to let you buy Mindleaf Infinite through Google Play.</li>
+            <li><strong>Advertising ID</strong> — used by Google AdMob as described in “Advertising”.</li>
+            <li>The app does <strong>not</strong> request camera, microphone, location, contacts or storage access.</li>
+            <li>We do not use any analytics or crash-reporting tools of our own.</li>
+            <li>Sounds and fonts are bundled inside the app; nothing is downloaded to play a puzzle.</li>
+          </ul>
+        </section>
+
+        <section class="block" id="backups">
+          <h2><span class="n">08</span>Backups (export &amp; import)</h2>
+          <p>In Settings you can <strong>Export progress</strong> to create a backup file
+            (<em>mindleaf_backup_…json</em>). Your phone’s own “Save” screen opens and you decide where the file goes.
+            With <strong>Import progress</strong> you pick a backup file with your phone’s file picker; the app reads only
+            the file you choose.</p>
+          <p class="note">We never receive your backup file. If you save it to a cloud service (for example Google Drive)
+            or share it with someone, that service’s privacy policy applies to the copy you made.</p>
+        </section>
+
+        <section class="block" id="sharing">
+          <h2><span class="n">09</span>Sharing your results</h2>
+          <p>When you tap the share button on a result, the app copies a short text (puzzle name, date, time and hints used)
+            to your clipboard. Nothing is sent anywhere — you decide whether and where to paste it.</p>
+        </section>
+
+        <section class="block" id="children">
+          <h2><span class="n">10</span>Children’s privacy</h2>
+          <p>Mindleaf is a general-audience puzzle app and is <strong>not directed at children under 13</strong>. Because
+            the free version shows ads from Google AdMob, which may use device information as described above, we do not
+            knowingly allow children under 13 to use the app, and we do not knowingly collect personal information from them.</p>
+          <p>If you are a parent or guardian and believe your child has used Mindleaf, contact us and we will help you
+            remove the data from the device.</p>
+        </section>
+
+        <section class="block" id="delete">
+          <h2><span class="n">11</span>Keeping &amp; deleting data</h2>
+          <p>Your data stays on your phone until you remove it. You can delete it at any time by:</p>
+          <ul>
+            <li>Settings → <strong>Reset progress</strong> inside the app, or</li>
+            <li>clearing the app’s data in your phone’s settings, or</li>
+            <li>uninstalling Mindleaf.</li>
+          </ul>
+          <p>Backup files you exported are separate files — delete them wherever you saved them. Data processed by Google
+            for ads or purchases is kept under Google’s own retention rules; you can manage it at
+            <a href="https://myaccount.google.com" target="_blank" rel="noopener">myaccount.google.com</a>.
+            Deleting the app does not cancel a subscription — cancel it in Google Play.</p>
+        </section>
+
+        <section class="block" id="security">
+          <h2><span class="n">12</span>Security</h2>
+          <p>Your progress is kept in the app’s private storage on your device, protected by your phone’s own security
+            (screen lock and the operating system’s app sandbox). Connections made by Google AdMob, Google Play Billing and
+            Firebase are encrypted in transit (HTTPS).</p>
+        </section>
+
+        <section class="block" id="rights">
+          <h2><span class="n">13</span>Your rights &amp; choices</h2>
+          <p>Depending on where you live, you may have rights to access, correct or delete personal data, or to object to
+            personalized advertising. Since we hold no personal data about you, there is nothing for us to access or delete —
+            you are in full control of the data on your device.</p>
+          <ul>
+            <li>Turn off personalized ads or reset your advertising ID in your phone settings (see “Advertising”).</li>
+            <li>Remove all ads by upgrading to Mindleaf Infinite.</li>
+            <li>Manage data held by Google at <a href="https://myaccount.google.com" target="_blank" rel="noopener">myaccount.google.com</a>.</li>
+          </ul>
+          <p>If you have any question about your privacy, contact us and we will help.</p>
+        </section>
+
+        <section class="block" id="changes">
+          <h2><span class="n">14</span>Changes to this policy</h2>
+          <p>If the app changes in a way that affects your privacy, we will update this page and its effective date.
+            Please review it from time to time. Continuing to use Mindleaf after an update means you accept the updated policy.</p>
+        </section>
+
+        <section class="block" id="contact">
+          <h2><span class="n">15</span>Contact us</h2>
+          <p>Questions, requests or feedback about this policy? Write to us — we usually reply within a few days.</p>
+        </section>
+
+        <div class="contact">
+          <div>
+            <h3>Need help?</h3>
+            <p>Mindleaf support · LoopBit Tech</p>
+          </div>
+          <a class="btn" href="mailto:satanianiket888@gmail.com?subject=Mindleaf%20support">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M3 6l9 7 9-7"/></svg>
+            satanianiket888@gmail.com
+          </a>
+        </div>
+      </article>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 LoopBit Tech · Mindleaf</span>
+  </div>
+</footer>
+</body>
+</html>
